@@ -135,7 +135,30 @@ string solveStep2(){
 }
 
 string solveStep3()  { /* clue1_codebook.txt     */ return decodeFile("clue1_codebook.txt"); }
-string solveStep4()  { /* s4_queue.txt           */ return ""; }
+string solveStep4() {
+    ifstream file("s4_queue.txt");
+    priority_queue<pair<int, char>, vector<pair<int, char>>, greater<pair<int, char>>> pq;
+
+    string line;
+    while (getline(file, line)) {
+        if (line.empty() || line[0] == '#') continue; // Skip the '#' comment line
+        istringstream iss(line);
+        int num;
+        char letter;
+        if (iss >> num >> letter) {
+            pq.push({num, letter});
+        }
+    }
+
+    string answer = "";
+    while (!pq.empty()) {
+        answer += pq.top().second;
+        pq.pop();
+    }
+    return answer;
+}
+/*step4 is you rs to figure out i did the math*/
+
 string solveStep5()  { /* s5_freq.txt            */ return ""; }
 string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }
 string solveStep7()  { /* s7_freq.txt            */ return ""; }

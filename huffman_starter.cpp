@@ -64,10 +64,7 @@ string solveStep1()  { /* s1_text.txt
                */ 
             
     ifstream file("s1_text.txt");
-    // if (!file.is_open()) {
-    //     cerr << "Error: Could not open s1_text.txt" << endl;
-    //     return 1;
-    // }
+   
 
     string text((istreambuf_iterator<char>(file)), istreambuf_iterator<char>());
     file.close();
@@ -89,13 +86,11 @@ string solveStep1()  { /* s1_text.txt
     sort(sorted_chars.begin(), sorted_chars.end(), comparePairs);
 
 
-    // 5. Build the final ranked string
     string ranked_string = "";
     for (const auto& p : sorted_chars) {
         ranked_string += p.first;
     }
 
-    // --- Verification Checkpoints ---
     cout << "Total characters: " << text.length() << endl;       // Expected: 223
     cout << "Different characters: " << counts.size() << endl;    // Expected: 29
     cout << "Space count: " << counts[' '] << endl;               // Expected: 40
@@ -104,10 +99,42 @@ string solveStep1()  { /* s1_text.txt
 
     return ranked_string;
 
+}
+//    }//Driver Esther
+string decodeFile(const string& path) {
+    vector<string> parts = partsOf(path); // parts[0] = Part A, parts[1] = Part B
+    
+    unordered_map<string, char> table;
+    istringstream partA(parts[0]); //turns text into a reading line so the codecan easily grab one number and one word at a time.
+    int ascii;
+    string code;
+    //2 temporary variables to hold each ASCII number and its matching binary code.
+    while (partA >> ascii >> code) {//reading one integer (ascii) and one string (code) per line until it reaches the end of Part A.
+        table[code] = char(ascii);
+        //converts the integer ascii into its actual character (char(69) \(\rightarrow \) 'E') and stores it in table under the key code.
 
-   }//Driver Esther
-string solveStep2()  { /* s2_table.txt           */ return ""; }
-string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
+    }
+
+    string bits = onlyBits(parts[1]); // cuts off all newlines and spaces 
+    string answer = "", current = "";
+    for (char b : bits) {//Loops through every single '0' and '1' in bits from left to right.
+        current += b;//  Appends the newest bit onto the end of current.
+        if (table.count(current)) {//Checks whether current matches any binary code stored in table.
+            answer += table[current];//Looks up the character for that matching code and adds it to answer.
+            current = "";// back to an empty string so it can start building the bit code for the next character.
+        }
+    }
+    return answer;
+}
+/*translates a binary file 
+(containing an ASCII-to-bits codebook and
+ a binary message) back into human-readable text.*/
+
+string solveStep2(){ 
+        return decodeFile("s2_table.txt");
+}
+
+string solveStep3()  { /* clue1_codebook.txt     */ return decodeFile("clue1_codebook.txt"); }
 string solveStep4()  { /* s4_queue.txt           */ return ""; }
 string solveStep5()  { /* s5_freq.txt            */ return ""; }
 string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }

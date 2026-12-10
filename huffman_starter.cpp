@@ -1,6 +1,6 @@
 // ============================================================================
 //  THE HUFFMAN TREASURE HUNT - starter file (C++17)
-//  Pair: ______________________  &  ______________________
+//  Pair: ___Esther___________________  &  ______Sweatbert________________
 //
 //  Rule: decode every clue with YOUR OWN program. No AI, no online tools,
 //        no other pair's code. The final message is opened live.
@@ -54,7 +54,58 @@ string onlyBits(const string& s) { string b; for (char c : s) if (c == '0' || c 
 // (see "Your answer" in the handout). Reuse your earlier helpers - later steps
 // are built from earlier ones. Be ready to explain WHY you chose each structure.
 
-string solveStep1()  { /* s1_text.txt            */ return ""; }
+ bool comparePairs(pair<char, int> a, pair<char, int> b) {
+    if (a.second != b.second) {
+        return a.second > b.second; 
+    }
+    return (unsigned char)a.first < (unsigned char)b.first; // Smaller ASCII first
+}
+string solveStep1()  { /* s1_text.txt 
+               */ 
+            
+    ifstream file("s1_text.txt");
+    // if (!file.is_open()) {
+    //     cerr << "Error: Could not open s1_text.txt" << endl;
+    //     return 1;
+    // }
+
+    string text((istreambuf_iterator<char>(file)), istreambuf_iterator<char>());
+    file.close();
+
+//istreambuf_iterator<char>(file): Creates an iterator pointing to the  first character in the file stream.
+//istreambuf_iterator<char>(): Creates an  iterator which marks where the file ends.
+// Reads then closes ther file
+
+    while (!text.empty() && (text.back() == '\n' || text.back() == '\r')) {
+    text.pop_back();
+    }
+    map<char, int> counts;
+    for (char c : text) {
+        counts[c]++;
+    }
+
+    vector<pair<char, int>> sorted_chars(counts.begin(), counts.end());
+   
+    sort(sorted_chars.begin(), sorted_chars.end(), comparePairs);
+
+
+    // 5. Build the final ranked string
+    string ranked_string = "";
+    for (const auto& p : sorted_chars) {
+        ranked_string += p.first;
+    }
+
+    // --- Verification Checkpoints ---
+    cout << "Total characters: " << text.length() << endl;       // Expected: 223
+    cout << "Different characters: " << counts.size() << endl;    // Expected: 29
+    cout << "Space count: " << counts[' '] << endl;               // Expected: 40
+    cout << "First three: '" << ranked_string.substr(0, 3) << "'" << endl; // Expected: ' ea'
+    // cout << "\nFinal Answer:\n" << ranked_string << endl;
+
+    return ranked_string;
+
+
+   }//Driver Esther
 string solveStep2()  { /* s2_table.txt           */ return ""; }
 string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
 string solveStep4()  { /* s4_queue.txt           */ return ""; }

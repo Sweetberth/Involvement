@@ -100,7 +100,7 @@ string solveStep1()  { /* s1_text.txt
     return ranked_string;
 
 }
-//    }//Driver Esther
+
 string decodeFile(const string& path) {
     vector<string> parts = partsOf(path); 
     unordered_map<string, char> table;

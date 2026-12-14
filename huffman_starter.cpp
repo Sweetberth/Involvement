@@ -58,8 +58,10 @@ string onlyBits(const string& s) { string b; for (char c : s) if (c == '0' || c 
     if (a.second != b.second) {
         return a.second > b.second; 
     }
-    return (unsigned char)a.first < (unsigned char)b.first; // Smaller ASCII first
+    return (unsigned char)a.first < (unsigned char)b.first;
 }
+
+//driver Esther
 string solveStep1()  { /* s1_text.txt 
                */ 
             
@@ -69,9 +71,6 @@ string solveStep1()  { /* s1_text.txt
     string text((istreambuf_iterator<char>(file)), istreambuf_iterator<char>());
     file.close();
 
-//istreambuf_iterator<char>(file): Creates an iterator pointing to the  first character in the file stream.
-//istreambuf_iterator<char>(): Creates an  iterator which marks where the file ends.
-// Reads then closes ther file
 
     while (!text.empty() && (text.back() == '\n' || text.back() == '\r')) {
     text.pop_back();
@@ -91,11 +90,10 @@ string solveStep1()  { /* s1_text.txt
         ranked_string += p.first;
     }
 
-    cout << "Total characters: " << text.length() << endl;       // Expected: 223
-    cout << "Different characters: " << counts.size() << endl;    // Expected: 29
-    cout << "Space count: " << counts[' '] << endl;               // Expected: 40
-    cout << "First three: '" << ranked_string.substr(0, 3) << "'" << endl; // Expected: ' ea'
-    // cout << "\nFinal Answer:\n" << ranked_string << endl;
+    cout << "Total characters: " << text.length() << endl;
+    cout << "Different characters: " << counts.size() << endl;
+    cout << "Space count: " << counts[' '] << endl;
+    cout << "First three: '" << ranked_string.substr(0, 3) << "'" << endl;
 
     return ranked_string;
 
@@ -126,17 +124,25 @@ string decodeFile(const string& path) {
 }
 
 
+//driver Esther
 string solveStep2(){ 
         return decodeFile("s2_table.txt");
 }
 
-string solveStep3()  { /* clue1_codebook.txt     */ return decodeFile("clue1_codebook.txt"); }
+//driver Esther
+string solveStep3()  { /* clue1_codebook.txt     */ 
+    return decodeFile("clue1_codebook.txt"); }
+
+
+//driver: Nene.
 string solveStep4() {
-    ifstream file("s4_queue.txt");
-    priority_queue<pair<int, char>, vector<pair<int, char>>, greater<pair<int, char>>> pq;
+    istringstream in(readFile("s4_queue.txt"));
+    priority_queue<pair<int, char>,
+                   vector<pair<int, char>>,
+                   greater<pair<int, char>>> pq;
 
     string line;
-    while (getline(file, line)) {
+    while (getline(in, line)) {
         if (line.empty() || line[0] == '#') continue;
         istringstream iss(line);
         int num;
@@ -153,6 +159,7 @@ string solveStep4() {
     }
     return answer;
 }
+
 
 string solveStep5()  { /* s5_freq.txt            */ return ""; }
 string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }

@@ -58,8 +58,10 @@ string onlyBits(const string& s) { string b; for (char c : s) if (c == '0' || c 
     if (a.second != b.second) {
         return a.second > b.second; 
     }
-    return (unsigned char)a.first < (unsigned char)b.first; // Smaller ASCII first
+    return (unsigned char)a.first < (unsigned char)b.first;
 }
+
+//driver Esther
 string solveStep1()  { /* s1_text.txt 
                */ 
             
@@ -69,9 +71,6 @@ string solveStep1()  { /* s1_text.txt
     string text((istreambuf_iterator<char>(file)), istreambuf_iterator<char>());
     file.close();
 
-//istreambuf_iterator<char>(file): Creates an iterator pointing to the  first character in the file stream.
-//istreambuf_iterator<char>(): Creates an  iterator which marks where the file ends.
-// Reads then closes ther file
 
     while (!text.empty() && (text.back() == '\n' || text.back() == '\r')) {
     text.pop_back();
@@ -91,23 +90,35 @@ string solveStep1()  { /* s1_text.txt
         ranked_string += p.first;
     }
 
-    cout << "Total characters: " << text.length() << endl;       // Expected: 223
-    cout << "Different characters: " << counts.size() << endl;    // Expected: 29
-    cout << "Space count: " << counts[' '] << endl;               // Expected: 40
-    cout << "First three: '" << ranked_string.substr(0, 3) << "'" << endl; // Expected: ' ea'
-    // cout << "\nFinal Answer:\n" << ranked_string << endl;
+    cout << "Total characters: " << text.length() << endl;
+    cout << "Different characters: " << counts.size() << endl;
+    cout << "Space count: " << counts[' '] << endl;
+    cout << "First three: '" << ranked_string.substr(0, 3) << "'" << endl;
 
     return ranked_string;
 
 }
-//    }//Driver Esther
+
 string decodeFile(const string& path) {
     vector<string> parts = partsOf(path); 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> temp-fix
     
+>>>>>>> 37c1114 (step5)
     unordered_map<string, char> table;
     istringstream partA(parts[0]); 
     int ascii;
     string code;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+   
+=======
+>>>>>>> 37c1114 (step5)
+>>>>>>> temp-fix
     while (partA >> ascii >> code) {
         table[code] = char(ascii);
 
@@ -119,28 +130,51 @@ string decodeFile(const string& path) {
         current += b;
         if (table.count(current)) {
             answer += table[current];
+<<<<<<< HEAD
             current="";
+=======
+<<<<<<< HEAD
+            current = "";
+        }
+=======
+            current="";
+>>>>>>> 37c1114 (step5)
+>>>>>>> temp-fix
     }
 }
     return answer;
 }
-/*translates a binary file 
-(containing an ASCII-to-bits codebook and
- a binary message) back into human-readable text.*/
 
+
+//driver Esther
 string solveStep2(){ 
         return decodeFile("s2_table.txt");
 }
 
+<<<<<<< HEAD
 string solveStep3()  { /* clue1_codebook.txt     */
      return decodeFile("clue1_codebook.txt"); }
+=======
+<<<<<<< HEAD
+//driver Esther
+string solveStep3()  { /* clue1_codebook.txt     */ 
+    return decodeFile("clue1_codebook.txt"); }
+
+
+//driver: Nene.
+
+string solveStep3()  { /* clue1_codebook.txt     */
+     return decodeFile("clue1_codebook.txt"); }
+
 string solveStep4() {
-    ifstream file("s4_queue.txt");
-    priority_queue<pair<int, char>, vector<pair<int, char>>, greater<pair<int, char>>> pq;
+    istringstream in(readFile("s4_queue.txt"));
+    priority_queue<pair<int, char>,
+                   vector<pair<int, char>>,
+                   greater<pair<int, char>>> pq;
 
     string line;
-    while (getline(file, line)) {
-        if (line.empty() || line[0] == '#') continue; // Skip the '#' comment line
+    while (getline(in, line)) {
+        if (line.empty() || line[0] == '#') continue;
         istringstream iss(line);
         int num;
         char letter;
@@ -156,6 +190,7 @@ string solveStep4() {
     }
     return answer;
 }
+
 /*step4 is you rs to figure out i did the math*/
 string solveStep5() {
     ifstream file("s5_freq.txt");
@@ -167,7 +202,20 @@ string solveStep5() {
         int ascii; ll freq;//Creates two temporary variables for the ASCII code and its count.
         if (iss >> ascii >> freq) freqMap[ascii] = freq;//• Reads the two numbers and saves them in freqMap.
 
-    }
+
+
+/*step4 is you rs to figure out i did the math*/
+string solveStep5() {
+    ifstream file("s5_freq.txt");
+    map<int, ll> freqMap; // Creates a sorted dictionary pairing each ASCII number (int) with how often it appears (ll). Because it's a map, it automatically keeps the characters sorted from smallest ASCII number to largest.
+    string line;//A temporary variable to hold one line of the file at a time.
+    while (getline(file, line)) {
+        if (line.empty() || line[0] == '#') continue;
+        istringstream iss(line);//Turns that single line into a reading stream so C++ can easily pull numbers out of it.
+        int ascii; ll freq;//Creates two temporary variables for the ASCII code and its count.
+        if (iss >> ascii >> freq) freqMap[ascii] = freq;//• Reads the two numbers and saves them in freqMap.
+
+}
 
     // Min-heap stores: {frequency, node_id, letters_in_this_group}
     using Node = tuple<ll, int, string>; //Gives the nickname Node to a bundle of three things: {frequency, id, letters_string}
@@ -178,7 +226,7 @@ string solveStep5() {
     // 1. Add each character (std::map gives them in increasing ASCII order)
     for (auto [ascii, freq] : freqMap) {//  Loops through freqMap in increasing ASCII order.
         pq.push({freq, nextId++, string(1, char(ascii))});
-        /*• 
+        /*
 	char(ascii) turns the ASCII number into an actual character (like 65 \(\rightarrow \) 'A').
 	string(1, ...) turns that single character into a 1-letter string ("A").
 	nextId++ gives it the next ID (0, 1, 2...) and then adds 1 to nextId for the next item.

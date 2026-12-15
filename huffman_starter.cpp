@@ -242,8 +242,71 @@ string solveStep5() {/* s5_freq.txt            */
 }
   
 
-//string solveStep5()  { /* s5_freq.txt            */ return ""; }
-string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }
+// driver: Nene.
+string solveStep6() {
+
+    vector<string> parts = partsOf("clue2_frequency_scroll.txt");
+    map<int, ll> freqMap;
+    istringstream in(parts[0]);
+
+    int ascii;
+    ll freq;
+
+    while (in >> ascii >> freq) {
+        freqMap[ascii] = freq;
+    }
+
+    vector<int> leftChild, rightChild, leafAscii;
+    priority_queue<
+        pair<ll, int>,
+        vector<pair<ll, int>>,
+        greater<pair<ll, int>>
+    > pq;
+
+    for (auto [ascii, freq] : freqMap) {
+        int id = leftChild.size();
+        leftChild.push_back(-1);
+        rightChild.push_back(-1);
+        leafAscii.push_back(ascii);
+
+        pq.push({freq, id});
+    }
+
+    while (pq.size() > 1) {
+        auto [f1, id1] = pq.top();
+        pq.pop();
+
+        auto [f2, id2] = pq.top();
+        pq.pop();
+
+        int parentId = leftChild.size();
+        leftChild.push_back(id1);
+        rightChild.push_back(id2);
+        leafAscii.push_back(-1);
+        pq.push({f1 + f2, parentId});
+    }
+
+    int root = pq.top().second;
+    string bits = onlyBits(parts[1]);
+    string answer = "";
+    int cur = root;
+
+    for (char b : bits) {
+        if (b == '0') {
+            cur = leftChild[cur];
+        }else {
+            cur = rightChild[cur];
+        }
+
+        if (leftChild[cur] == -1) {
+            answer += char(leafAscii[cur]);
+            cur = root;
+        }
+    }
+
+    return answer;
+}
+
 string solveStep7()  { /* s7_freq.txt            */ return ""; }
 string solveStep8()  { /* clue3_tree_map.txt     (in clue3.zip) */ return ""; }
 string solveStep9()  { /* s9_bits.txt            */ return ""; }

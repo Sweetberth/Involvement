@@ -190,8 +190,57 @@ string solveStep4() {
     }
     return answer;
 }
+void collectCodes(int id, const vector<int>& leftChild, const vector<int>& rightChild,
+                  const vector<int>& leafAscii, string path, map<int, string>& codes) {
+    if (leftChild[id] == -1) { // Reached a leaf (no children)
+        codes[leafAscii[id]] = path.empty() ? "0" : path;
+        return;
+    }
+    collectCodes(leftChild[id], leftChild, rightChild, leafAscii, path + "0", codes);
+    collectCodes(rightChild[id], leftChild, rightChild, leafAscii, path + "1", codes);
+}
+string solveStep5() {/* s5_freq.txt            */
+    
+    istringstream in(readFile("s5_freq.txt"));
+    map<int, ll> freqMap;
+    string line;
+    while (getline(in, line)) {
+        if (line.empty() || line[0] == '#') continue;
+        istringstream iss(line);
+        int ascii; ll freq;
+        if (iss >> ascii >> freq) freqMap[ascii] = freq;
+    }
 
-string solveStep5() {/* s5_freq.txt            */ return ""; }
+    vector<int> leftChild, rightChild, leafAscii;
+    priority_queue<pair<ll, int>, vector<pair<ll, int>>, greater<>> pq;
+
+    for (auto [ascii, freq] : freqMap) {
+        int id = leftChild.size();
+        leftChild.push_back(-1);
+        rightChild.push_back(-1);
+        leafAscii.push_back(ascii);
+        pq.push({freq, id});
+    }
+
+    while (pq.size() > 1) {
+        auto [f1, id1] = pq.top(); pq.pop(); 
+        auto [f2, id2] = pq.top(); pq.pop(); 
+
+        int parentId = leftChild.size();
+        leftChild.push_back(id1);
+        rightChild.push_back(id2);
+        pq.push({f1 + f2, parentId});
+    }
+    map<int, string> codes;
+    collectCodes(pq.top().second, leftChild, rightChild, leafAscii, "", codes);
+
+    string answer = "";
+    for (auto [ascii, code] : codes) {
+        answer += code;
+    }
+    return answer;
+}
+  
 
 //string solveStep5()  { /* s5_freq.txt            */ return ""; }
 string solveStep6()  { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }

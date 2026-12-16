@@ -199,6 +199,7 @@ void collectCodes(int id, const vector<int>& leftChild, const vector<int>& right
     collectCodes(leftChild[id], leftChild, rightChild, leafAscii, path + "0", codes);
     collectCodes(rightChild[id], leftChild, rightChild, leafAscii, path + "1", codes);
 }
+//Driver Esther
 string solveStep5() {/* s5_freq.txt            */
     
     istringstream in(readFile("s5_freq.txt"));
@@ -245,7 +246,7 @@ string solveStep5() {/* s5_freq.txt            */
 // driver: Nene.
 string solveStep6() {
 
-    vector<string> parts = partsOf("clue2_frequency_scroll.txt");
+    vector<string> parts = partsOf("clue2/clue2_frequency_scroll.txt");
     map<int, ll> freqMap;
     istringstream in(parts[0]);
 

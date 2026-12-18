@@ -308,9 +308,85 @@ string solveStep6() {
     return answer;
 }
 
-string solveStep7()  { /* s7_freq.txt            */ return ""; }
-string solveStep8()  { /* clue3_tree_map.txt     (in clue3.zip) */ return ""; }
-string solveStep9()  { /* s9_bits.txt            */ return ""; }
+string serializeTree(int id, const HuffTree& t) {
+    if (t.leftChild[id] == -1) {
+        return "1" + bitset<8>(t.leafAscii[id]).to_string();
+    }
+    return "0" + serializeTree(t.leftChild[id], t)
+               + serializeTree(t.rightChild[id], t);
+}
+
+string solveStep7() {
+    istringstream in(readFile("s7_freq.txt"));
+    HuffTree tree = buildTreeFromStream(in);
+    return serializeTree(tree.root, tree);
+}
+int deserializeNode(const string& bits, size_t& idx, HuffTree& t) {
+    int id = t.leftChild.size();
+    t.leftChild.push_back(-1);
+    t.rightChild.push_back(-1);
+    t.leafAscii.push_back(-1);
+
+    char flag = bits[idx++];
+    if (flag == '1') {
+        int ascii = stoi(bits.substr(idx, 8), nullptr, 2);
+        idx += 8;
+        t.leafAscii[id] = ascii;
+    } else {
+        int leftId = deserializeNode(bits, idx, t);
+        int rightId = deserializeNode(bits, idx, t);
+        t.leftChild[id] = leftId;
+        t.rightChild[id] = rightId;
+    }
+    return id;
+}
+
+HuffTree deserializeTree(const string& treeBits) {
+    HuffTree t;
+    size_t idx = 0;
+    if (!treeBits.empty()) {
+        t.root = deserializeNode(treeBits, idx, t);
+    }
+    return t;
+}
+
+
+
+    string solveStep8() {
+    vector<string> parts = partsOf("clue3/clue3_tree_map.txt");
+
+    string treeBits = onlyBits(parts[0]);
+    HuffTree tree = deserializeTree(treeBits);
+
+    int charCount = stoi(parts[1]);
+
+    string msgBits = onlyBits(parts[2]);
+    return decodeWithTree(tree, msgBits).substr(0, charCount);
+}
+string packBitsToBytes(const string& bits) {
+    string bytes = "";
+    for (size_t i = 0; i < bits.size(); i += 8) {
+        unsigned char byte = 0;
+        for (size_t j = 0; j < 8; ++j) {
+            byte <<= 1;
+            if (i + j < bits.size() && bits[i + j] == '1') {
+                byte |= 1;
+            }
+        }
+        bytes += char(byte);
+    }
+    return bytes;
+}
+
+string solveStep9() {
+    istringstream in(readFile("s9_bits.txt"));
+    string line, bits = "";
+    while (getline(in, line)) {
+        if (line.empty() || line[0] == '#') continue;
+        bits += onlyBits(line);
+    }
+    return packBitsToBytes(bits);
+}
 string solveStep10() { /* clue4_sealed_box.huff  (in clue4.zip) */ return ""; }
 string solveStep11() { /* clue5_last_lock.huff   (in clue5.zip) */ return ""; }
 string solveStep12() { /* s12_input.txt -> also save your file as s12.huff */ return ""; }
